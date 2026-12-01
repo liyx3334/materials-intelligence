@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生活电器材料科技情报 · Materials Research &amp; Intelligence</title>
+<style>
+:root{--blue:#2f6fed;--blue2:#1d4fc4;--bg:#f4f7fc;--line:#e3e9f4;--fg:#1c2430;--sub:#6b7a90;--card:#fff;--ok:#1a9e4c;--warn:#d97706}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+.topbar{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:0 24px;position:sticky;top:0;z-index:9;box-shadow:0 2px 10px rgba(20,50,120,.18)}
+.topbar .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:22px;height:58px;flex-wrap:wrap}
+.logo{font-size:17px;font-weight:700;white-space:nowrap}
+.logo small{display:block;font-size:10.5px;font-weight:400;color:#cfe0ff;letter-spacing:1px}
+.nav{display:flex;gap:2px}
+.nav a{color:#dbe7ff;padding:8px 16px;border-radius:6px;font-size:14px;cursor:pointer}
+.nav a.on,.nav a:hover{background:rgba(255,255,255,.16);color:#fff;text-decoration:none}
+.tstats{margin-left:auto;font-size:12px;color:#dbe7ff;text-align:right}
+.modebar{max-width:1280px;margin:12px auto 0;padding:0 16px}
+.modebar .in{background:#fff7e8;border:1px solid #f5d9a8;color:#8a5a12;border-radius:8px;padding:8px 14px;font-size:13px}
+.hero{max-width:1280px;margin:12px auto 0;padding:20px 24px;background:linear-gradient(120deg,#eaf1fe,#f8fbff);border:1px solid var(--line);border-radius:12px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:20px;color:var(--blue2)}
+.hero p{color:var(--sub);font-size:13px;margin-top:4px}
+.srcstat{margin-left:auto;font-size:12px;color:var(--sub);text-align:right;line-height:1.9}
+.ok{color:var(--ok)}.wr{color:var(--warn)}
+.main{max-width:1280px;margin:14px auto 40px;padding:0 16px;display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.pt{font-size:14px;font-weight:600;color:var(--blue2);margin-bottom:10px;padding-left:8px;border-left:3px solid var(--blue)}
+.tree details{margin-bottom:2px}
+.tree summary{cursor:pointer;font-weight:600;padding:5px 4px;list-style:none;border-radius:6px;font-size:13px}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary:before{content:"▸";color:var(--sub);margin-right:6px}
+.tree details[open] summary:before{content:"▾"}
+.tree a.leaf{display:block;padding:5px 4px 5px 22px;border-radius:6px;color:var(--sub);font-size:13px;cursor:pointer}
+.tree a.leaf:hover,.tree a.leaf.on{background:#eef3fd;color:var(--blue)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.bh{background:linear-gradient(90deg,#eaf1fe,#f8fbff);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bh .t{font-size:15px;font-weight:600;color:var(--blue2)}
+.bh .tp{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 12px}
+.card{padding:13px 16px;border-top:1px solid var(--line)}
+.card:hover{background:#fbfcff}
+.ct{font-size:14.5px;font-weight:600;line-height:1.5}
+.ct a{color:var(--fg)}.ct a:hover{color:var(--blue)}
+.cm{font-size:12px;color:var(--sub);margin:5px 0 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{background:#f0f4fa;border-radius:5px;padding:1px 8px;font-size:11.5px}
+.tag.oa{background:#e6f6ec;color:var(--ok)}
+.tag.src{background:#eaf1fe;color:var(--blue)}
+.tag.lbl{background:#fff3e0;color:#b45309;border:1px solid #fcd9a8}
+.sum{color:var(--sub);font-size:13px;margin-top:2px}
+.more-link{font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input,.toolbar select{padding:8px 12px;border:1px solid var(--line);border-radius:6px;font-size:13px;background:#fff}
+.toolbar input[type=number]{width:92px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:8px 18px;cursor:pointer;font-size:13px}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.pg{display:flex;gap:6px;align-items:center;justify-content:center;padding:16px;font-size:13px;flex-wrap:wrap}
+.pg span{padding:5px 11px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:#fff}
+.pg span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.empty{padding:50px 20px;text-align:center;color:var(--sub)}
+.foot{max-width:1280px;margin:0 auto;padding:0 16px 30px;color:#9aa7bd;font-size:12px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(15,25,45,.45);display:none;z-index:20;overflow:auto;padding:40px 16px}
+.modal .box{background:#fff;max-width:960px;margin:0 auto;border-radius:12px;padding:20px}
+.modal .x{float:right;cursor:pointer;font-size:20px;color:var(--sub)}
+.adminbar{position:fixed;left:0;right:0;bottom:0;background:#101a2c;color:#dbe7ff;padding:10px 20px;z-index:15;display:none;box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+.adminbar .in{max-width:1280px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.adminbar .btn{background:#2f6fed}
+.adminbar .log{font-size:12px;color:#9fb4d8;max-height:60px;overflow:auto;flex:1;min-width:220px}
+@media(max-width:860px){.main{grid-template-columns:1fr}.left{display:none}.tstats{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <div class="logo">生活电器材料科技情报<small>MATERIALS RESEARCH &amp; INTELLIGENCE</small></div>
+  <div class="nav">
+    <a data-v="home" class="on">首页</a>
+    <a data-v="frontier">学术前沿</a>
+    <a data-v="news">技术热点</a>
+    <a data-v="history">历史情报</a>
+  </div>
+  <div class="tstats" id="topstats">载入中…</div>
+</div></div>
+
+<div class="modebar" id="modebar" style="display:none"><div class="in" id="modebarText"></div></div>
+
+<div class="hero">
+  <div>
+    <h1>材料科技前沿 · 本周精选</h1>
+    <p>全球学术成果与材料创新动态 · 每周日更新 · 已发布快照</p>
+  </div>
+  <div class="srcstat" id="srcstat"></div>
+</div>
+
+<div class="main">
+  <div class="panel left">
+    <div class="pt">技术分类</div>
+    <div class="tree" id="tree"></div>
+  </div>
+  <div>
+    <section id="view-home"><div id="blocks"></div></section>
+    <section id="view-frontier" style="display:none">
+      <div class="panel">
+        <div class="pt">学术前沿 · 全量论文</div>
+        <div class="toolbar">
+          <input id="fq" type="search" placeholder="搜索标题 / 摘要 / 期刊关键词" style="min-width:220px">
+          <input id="fj" type="search" placeholder="期刊名包含" style="min-width:130px">
+          <input id="yf" type="number" placeholder="起始年"><input id="yt" type="number" placeholder="截止年">
+          <select id="fb"><option value="">全部板块</option></select>
+          <select id="fs"><option value="score">按综合相关度</option><option value="cites">按引用量</option><option value="date">按发表时间</option></select>
+          <button class="btn" onclick="renderFrontier()">检索</button>
+          <button class="btn ghost" onclick="exportCSV()">导出表格</button>
+        </div>
+        <div id="flist"></div>
+        <div class="pg" id="fpg"></div>
+      </div>
+    </section>
+    <section id="view-news" style="display:none">
+      <div class="panel">
+        <div class="pt">技术热点 · 本周热点榜（自动生成）</div>
+        <div id="xstatus" style="font-size:12px;color:var(--sub);margin-bottom:10px"></div>
+        <div id="xlist"></div>
+      </div>
+    </section>
+    <section id="view-history" style="display:none">
+      <div class="panel">
+        <div class="pt">历史情报 · 共享历史</div>
+        <div id="hlist"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="foot">数据来源：OpenAlex · Crossref · 公开科研资讯 ｜ 近半年内 · 近半年学术成果筛选 ｜ 每周日更新 · 已发布快照</div>
+
+<div class="modal" id="modal"><div class="box"><span class="x" onclick="document.getElementById('modal').style.display='none'">✕</span><div id="modalbody"></div></div></div>
+
+<script>window.SNAPSHOT={"week":"2026-11-29","date":"2026-12-01","plan":[{"title":"催化净化","queries":["room temperature catalytic oxidation formaldehyde indoor air manganese oxide","low temperature catalytic oxidation VOC toluene benzene oxygen vacancy catalyst","thermal catalytic oxidation cooking oil fumes grease catalyst"],"blk":"1.1","g":"催化净化","core":true},{"title":"吸附净化","queries":["activated carbon adsorption VOC formaldehyde indoor air regeneration","zeolite porous adsorbent odor removal indoor air"],"blk":"1.2","g":"吸附净化","core":true},{"title":"抗菌防霉","queries":["antifungal antibacterial durable coating polymer surface mold","antimicrobial air filter materials biofilm antifungal"],"blk":"1.3","g":"抗菌防霉","core":true},{"title":"主动净化","queries":["electrostatic precipitation electret air filtration particulate matter","nonthermal plasma VOC indoor air purification","ozone decomposition catalyst indoor air humidity"],"blk":"1.4","g":"主动净化","core":true},{"title":"高分子耐久与可靠性","queries":["polymer thermal oxidative aging hydrolysis weathering resistance","polymer abrasion scratch resistance durability"],"blk":"2.1","g":"高分子耐久与可靠性","core":true},{"title":"高分子改性与加工","queries":["polymer composite toughening reinforcement processing","functional polymer modification flame retardant injection molding"],"blk":"2.2","g":"高分子改性与加工","core":true},{"title":"功能材料与技术","queries":["functional coating self cleaning thermal management materials"],"blk":"3.2","g":"功能材料与技术","core":false},{"title":"健康与绿色材料","queries":["low VOC food contact sustainable polymer materials"],"blk":"3.3","g":"健康与绿色材料","core":false}],"items":[{"t":"Vacuum‐Induced Surface Reconstruction of Mn–Ce Oxides for Low‐Temperature Coupled Redox Catalysis","j":"Angewandte Chemie International Edition","d":"2026-09-21","n":0,"oa":true,"u":"https://doi.org/10.1002/anie.2739215","doi":"https://doi.org/10.1002/anie.2739215","source":"OpenAlex","blk":"1.1","g":"催化净化","score":79.0289386082176,"impact":"重点期刊（名单）","sum":"研究内容：研究人员采用顺序真空退火和还原压力O2处理来重构Mn-Ce氧化物表面，实现近表面Mn丰富化，并保留了氟化铈CeO2骨架。\n研究成果：重构后的催化剂在100°C下实现95.5%的NOx转化率和在200°C下实现完全的氯苯转化率，表明近表面重构可以提高低温耦合氧化还原催化性能。","zh":"真空诱导的Mn-Ce氧化物表面重构用于低温耦合氧化还原催化"},{"t":"Janus Electronic State of Supported Metal Oxide Catalysts Governs Removal of Multiple Pollutants","j":"Advanced Functional Materials","d":"2026-11-10","n":0,"oa":true,"u":"https://doi.org/10.1002/adfm.79535","doi":"https://doi.org/10.1002/adfm.79535","source":"OpenAlex","blk":"1.1","g":"催化净化","score":68.19560527488426,"impact":"重点期刊（名单）","sum":"研究内容：研究人员通过将纳米级MnO2分散在羟基化的TiO2上，制备出具有Janus电子态的催化剂，表面存在界面近电子丰富的Mn3+位点和界面远电子缺乏的Mn4+位点。\n研究成果：这种Janus电子态催化剂表现出显著的分子-位点特异性，可以将氮氧化物还原通道到电子丰富的Mn3+位点，将挥发性有机化合物氧化通道到电子缺乏的Mn4+位点。","zh":"支持金属氧化物催化剂的Janus电子态控制多种污染物的去除"},{"t":"Plasma-Catalytic VOC Removal with Nonthermal Plasma Regeneration and Repetitive use of Catalysts","j":"Plasma Chemistry and Plasma Processing","d":"2026-09-29","n":1,"oa":true,"u":"https://doi.org/10.1007/s11090-026-10719-8","doi":"https://doi.org/10.1007/s11090-026-10719-8","source":"OpenAlex","blk":"1.1","g":"催化净化","score":66.24021059865319,"impact":"重点期刊（名单）","sum":"研究内容：研究人员探讨了非热等离子体再生和重复使用因焦炭沉积而失活的催化剂的潜力，使用TiO2和Pt/γ-Al2O3颗粒作为催化剂进行甲苯去除。\n研究成果：结果表明，TiO2表现出较高或可比的甲苯去除效率，而Pt/γ-Al2O3的效率在重复循环中仍低于新鲜催化剂，预处理TiO2可以进一步提高其性能。","zh":"等离子体-催化VOC去除与非热等离子体再生和重复使用催化剂"},{"t":"Insights into the effect of exposed Mn 2 O 3 crystal planes on toluene oxidation over MnO x /IM monolithic catalysts","j":"RSC Advances","d":"2026-11-18","n":0,"oa":true,"u":"https://doi.org/10.1039/d6ra07826e","doi":"https://doi.org/10.1039/d6ra07826e","source":"OpenAlex","blk":"1.1","g":"催化净化","score":63.86227194155093,"impact":"","sum":"研究内容：研究人员通过水热法在铁网表面生长Mn2O3，制备出新型的MnOx/IM单olithic催化剂，并系统研究了暴露的Mn2O3晶面对甲苯氧化性能的影响。\n研究成果：结果表明，暴露Mn2O3（111）晶面的催化剂表现出优异的甲苯氧化性能，DFT计算指出这种晶面具有更强的甲苯/O2吸附和更弱的CO2吸附，表明其优秀的催化活性和稳定性。","zh":"暴露Mn2O3晶面对MnOx/IM单olithic催化剂甲苯氧化的影响"},{"t":"Oxygen-Bridged Mn–Cr Atomic Pairs Synergistically Promote Catalytic Oxidation and Water-Mediated Dechlorination for Sustained Chlorobenzene Removal","j":"JACS Au","d":"2026-11-18","n":0,"oa":true,"u":"https://doi.org/10.1021/jacsau.6c01303","doi":"https://doi.org/10.1021/jacsau.6c01303","source":"OpenAlex","blk":"1.1","g":"催化净化","score":63.86227194155093,"impact":"","sum":"研究内容：研究人员采用原位相变法将煤灰转化为ZSM5沸石，作为Mn–O–Cr原子对的支架，制备出优化的Mn2Cr3-ZSM5催化剂，用于氯苯的催化氧化反应。\n研究成果：实验结果表明，Mn2Cr3-ZSM5催化剂展现出优秀的催化性能和稳定性，有效地减少了三氯苯和二氯苯的产生，并且通过水介导的脱氯途径实现了氯苯的深度氧化，氧桥连接的Mn–Cr原子对结构促进了氧的迁移和水的解离，提高了催化反应的效率。","zh":"氧桥连接的Mn–Cr原子对协同促进催化氧化和水介导的脱氯以实现持续的氯苯去除"},{"t":"Coupling of rGO@α-MnO2 and rGO@TiO2 graphene modified catalysts: Enhancing photothermal synergistic catalytic oxidation performance of VOCs","j":"Environmental Technology & Innovation","d":"2026-11-04","n":0,"oa":true,"u":"https://doi.org/10.1016/j.eti.2026.105316","doi":"https://doi.org/10.1016/j.eti.2026.105316","source":"OpenAlex","blk":"1.1","g":"催化净化","score":62.69560527488426,"impact":"","sum":"研究内容：研究人员通过一锅式水热法制备了一系列rGO@α-MnO2和rGO@TiO2复合材料，并评估了这些材料在VOCs（以甲苯为代表）降解中的催化性能。\n研究成果：结果显示，优化的5%rGO@α-MnO2在120°C下实现了80%的甲苯转化率，而1%rGO@TiO2则表现出最佳的长期光催化性能，甲苯降解效率保持在37.6%至41.3%之间，rGO@α-MnO2和rGO@TiO2的耦合进一步提高了光热协同催化氧化性能，实现了近100%的甲苯去除率。","zh":"rGO@α-MnO2和rGO@TiO2石墨基催化剂的耦合：增强VOCs的光热协同催化氧化性能"},{"t":"Base-generated functional groups as active drivers for the enhanced retention of gaseous formaldehyde on microporous carbon","j":"Results in Engineering","d":"2026-10-16","n":0,"oa":true,"u":"https://doi.org/10.1016/j.rineng.2026.113608","doi":"https://doi.org/10.1016/j.rineng.2026.113608","source":"OpenAlex","blk":"1.2","g":"吸附净化","score":61.112270135995374,"impact":"","sum":"研究内容：研究人员将活性炭（AC）用四种基本试剂（NH4OH、NaOH、K2CO3和KOH）进行功能化，并评估了这些功能化活性炭（AX）对甲醛（FA）吸附性能的影响。\n研究成果：结果表明，AK-3样品表现出最佳的吸附性能，在0% RH、10 Pa FA和100 mL min-1条件下，AK-3的吸附容量和分区系数分别为25.52 mg g-1和0.085 mol kg-1 Pa-1，远高于原始活性炭（AC₀），表明基团产生的功能基团能够显著增强微孔碳对甲醛的吸附能力。","zh":"基团产生的功能基团作为增强气态甲醛在微孔碳上保留的活性驱动因素"},{"t":"Mechanical Properties and Volatile Pollutants Absorbing Capacity of Mortar Composites with Addition of Coconut Shell Activated Carbon and Gamal Wood Chips Aggregates","j":"Environment and Natural Resources Journal","d":"2026-10-12","n":0,"oa":true,"u":"https://doi.org/10.32526/ennrj/24/20250337","doi":"https://doi.org/10.32526/ennrj/24/20250337","source":"OpenAlex","blk":"1.2","g":"吸附净化","score":60.77893680266204,"impact":"","sum":"研究内容：研究人员将椰壳活性炭和加马木片作为骨料添加到砂浆复合材料中，研究了其机械性能和吸附挥发性污染物的能力。\n研究成果：结果显示，添加椰壳活性炭和加马木片能够提高砂浆复合材料的机械强度和吸附能力，密度、压缩强度、杨氏模量和莫尔模量分别在1950.36-2137.24 kg/m3、8.48-9.71 MPa、421.74-645.58 MPa和2.14-2.75 MPa之间，总污染物吸附率低于3%，表明添加椰壳活性炭和加马木片能够提高砂浆","zh":"椰壳活性炭和加马木片骨料添加对砂浆复合材料机械性能和吸附挥发性污染物能力的影响"},{"t":"Engineering adsorption selectivity in MFI zeolites through suppression of silanol-driven water competition for efficient acetone capture","j":"Chemical Science","d":"2026-09-23","n":1,"oa":true,"u":"https://doi.org/10.1039/d6sc00536e","doi":"https://doi.org/10.1039/d6sc00536e","source":"OpenAlex","blk":"1.2","g":"吸附净化","score":60.62828116581788,"impact":"","sum":"研究内容：研究采用密度泛函理论计算和实验方法，探索了纯硅和金属修饰的MFI型沸石对丙酮和水的吸附行为，发现金属的引入可以减少硅醇基团的存在\n研究成果：实验结果表明，含钼的MFI沸石可以选择性地吸附丙酮而非水，动态突破实验也证实了其在水存在下的高效丙酮捕获能力","zh":"通过抑制硅醇驱动的水竞争在MFI沸石中工程化吸附选择性以实现高效的丙酮捕获"},{"t":"From surface area to smog abatement: A data-mined structure-property framework of adsorbents with pores","j":"Next Chemical Engineering","d":"2026-10-07","n":0,"oa":true,"u":"https://doi.org/10.1016/j.nxcen.2026.100120","doi":"https://doi.org/10.1016/j.nxcen.2026.100120","source":"OpenAlex","blk":"1.2","g":"吸附净化","score":60.362270135995374,"impact":"","sum":"研究内容：利用数据挖掘方法，对过去二十年关于多孔吸附剂在雾霾治理中的研究进行了系统分析，涵盖了活性炭、沸石、金属有机框架等多种材料\n研究成果：研究发现，BET表面积、孔容积、主导孔径、湿度指标等因素对吸附剂的性能有影响，混合过滤-吸附系统比单一吸附剂材料更适合用于城市雾霾治理","zh":"从表面积到雾霾治理：一个关于多孔吸附剂的结构-性能框架"},{"t":"Bark-based functional wood coatings for indoor air remediation","j":"Journal of Coatings Technology and Research","d":"2026-10-02","n":0,"oa":true,"u":"https://doi.org/10.1007/s11998-026-01367-w","doi":"https://doi.org/10.1007/s11998-026-01367-w","source":"OpenAlex","blk":"1.2","g":"吸附净化","score":59.9456034693287,"impact":"","sum":"研究内容：研究开发了一种基于云杉树皮提取的多酚、生物炭和聚胺交联剂的生物基木材涂层，用于室内空气中VOCs的吸附\n研究成果：实验结果表明，这种涂层对甲醛、氯仿和甲基乙基酮等污染物有较好的去除效率，特别是厚涂层（200-220 g/m^2）可以去除62%的甲醛","zh":"基于树皮的功能性木材涂层用于室内空气修复"},{"t":"Functionalized Nanofibers for Removing Emerging Contaminants from Air and Water: Mechanisms, Strategies, and Challenges","j":"ACS Applied Polymer Materials","d":"2026-08-31","n":1,"oa":true,"u":"https://doi.org/10.1021/acsapm.6c02110","doi":"https://doi.org/10.1021/acsapm.6c02110","source":"OpenAlex","blk":"1.2","g":"吸附净化","score":58.400930946657155,"impact":"","sum":"研究内容：纳米纤维基膜由于其高特异表面积、相互连接的多孔性、可调的形态和表面功能化的多样性，成为去除空气和水中新兴污染物的有前途的平台\n研究成果：研究强调了表面功能化在提高过滤选择性和增强污染物去除效率中的关键作用，讨论了基于带电功能基团、疏水域、仿生涂层、催化界面和高亲和力吸附剂等策略的优势和挑战","zh":"用于空气和水中新兴污染物去除的功能化纳米纤维：机制、策略和挑战"},{"t":"Development and Characterization of a Phthalate-Free Antifungal Soft Denture Lining Material Incorporating a Quaternary Ammonium Monomer","j":"Materials","d":"2026-10-21","n":0,"oa":true,"u":"https://doi.org/10.3390/ma19204421","doi":"https://doi.org/10.3390/ma19204421","source":"OpenAlex","blk":"1.3","g":"抗菌防霉","score":61.52893545524691,"impact":"","sum":"研究内容：研究人员开发了一种不含邻苯二甲酸酯的软性义齿衬垫材料，该材料含有2-苯乙基苯甲酸酯（PhB）作为更安全的增塑剂和2-（甲基丙烯酰氧基）乙基-2-十烷基羟乙基甲基铵 bromide（QAHAMA-10）作为抗真菌成分\n研究成果：结果表明，QAHAMA-10的加入减少了材料的硬度和表面接触角，同时增加了水的吸收和溶解，但其抗真菌活性显著提高，能够有效减少白色念珠菌的附着","zh":"开发和表征一种不含邻苯二甲酸酯的抗真菌软性义齿衬垫材料，采用季铵基单体"},{"t":"Design of Smart Antifouling Surfaces Using Enzyme-Responsive Surface Topographies","j":"ACS Applied Bio Materials","d":"2026-10-19","n":0,"oa":true,"u":"https://doi.org/10.1021/acsabm.6c01491","doi":"https://doi.org/10.1021/acsabm.6c01491","source":"OpenAlex","blk":"1.3","g":"抗菌防霉","score":61.362268788580245,"impact":"","sum":"研究内容：研究人员设计了一种酶响应的抗污染表面，该表面集成了颗粒产生的拓扑和生物激活的表面更新，使用聚乙烯对苯二甲酸酯（PET）和酶响应性聚合物PHEVD\n研究成果：结果表明，PHEVD含有颗粒的表面能够显著减少大肠杆菌和绿脓杆菌的生物膜生物量，且其抗污染效果取决于细菌的类型和生长条件","zh":"使用酶响应表面拓扑设计智能抗污染表面"},{"t":"Dual-action anti-mold wood fibers functionalized with Zn-Al layered double hydroxides and stearic acid coatings","j":"Composites Part B Engineering","d":"2026-08-07","n":0,"oa":true,"u":"https://doi.org/10.1016/j.compositesb.2026.114067","doi":"https://doi.org/10.1016/j.compositesb.2026.114067","source":"OpenAlex","blk":"1.3","g":"抗菌防霉","score":60.278935455246916,"impact":"重点期刊（名单）","sum":"研究内容：研究人员开发了一种抗霉木纤维材料，该材料通过原位生长Zn-Al层状双氢氧化物（LDHs）并涂上硬脂酸（STA）\n研究成果：结果表明，所得木纤维材料表现出显著的抗霉活性，能够有效抑制多种真菌的生长，且其抗霉机制涉及电吸附、氧化应激和金属离子释放等因素","zh":"双作用抗霉木纤维功能化材料，含有Zn-Al层状双氢氧化物和硬脂酸涂层"},{"t":"Biophysical Properties of Material‑Colonizing Fungal Biofilms: Multiscale Structural and Mechanical Characterization","j":"ACS Biomaterials Science & Engineering","d":"2026-09-17","n":1,"oa":true,"u":"https://doi.org/10.1021/acsbiomaterials.6c00714","doi":"https://doi.org/10.1021/acsbiomaterials.6c00714","source":"OpenAlex","blk":"1.3","g":"抗菌防霉","score":60.03161768102222,"impact":"","sum":"研究内容：研究人员建立了一种方法论框架，用于表征黑色极端耐受真菌生物膜的结构和机械特性，使用黑色真菌Knufia petricola作为模型\n研究成果：结果表明，不同的氮源（NO3-和NH4+）能够影响生物膜的组织结构和机械行为，且生物膜的形态和机械特性与其生长条件有关","zh":"材料上定殖真菌生物膜的生物物理性质：多尺度结构和机械特性表征"},{"t":"Influence of Fiber Diameter and Surface Structure of Polycaprolactone Nanofibrous Materials on Yeast Retention and Biofilm Formation","j":"ACS Omega","d":"2026-10-02","n":0,"oa":true,"u":"https://doi.org/10.1021/acsomega.6c07770","doi":"https://doi.org/10.1021/acsomega.6c07770","source":"OpenAlex","blk":"1.3","g":"抗菌防霉","score":59.94560212191358,"impact":"","sum":"研究内容：研究聚己内酯纳米纤维材料的纤维直径和表面结构对酵母保留和生物膜形成的影响，采用聚合物喷雾诱导纹理和酶表面改造方法制备纳米纤维材料\n研究成果：结果表明，所有测试的纳米纤维材料表现出高保留率（84.7-100%），且生物膜的生物量在不同菌株中有显著差异，纤维直径较大的纳米纤维材料支持更密集的酵母定植","zh":"聚己内酯纳米纤维材料的纤维直径和表面结构对酵母保留和生物膜形成的影响"},{"t":"Multifunctional Flame-Retardant, Hydrophobic, and Antifungal Boron–Silane Synergistic Coating for Archival Packaging Materials","j":"Polymers","d":"2026-09-05","n":2,"oa":true,"u":"https://doi.org/10.3390/polym18172168","doi":"https://doi.org/10.3390/polym18172168","source":"OpenAlex","blk":"1.3","g":"抗菌防霉","score":59.78152265682741,"impact":"","sum":"研究内容：开发了一种多功能的耐火、疏水和抗真菌的硼-硅烷协同涂层，用于档案包装材料的改性，采用硼基耐火剂和硅烷疏水剂进行涂层\n研究成果：结果显示，改性后的纸张表现出优异的综合性能，极限氧指数从20.6%提高到37.5%，热解残渣在750°C下达到55.35%，同时具有良好的疏水性和抗真菌性","zh":"用于档案包装材料的多功能耐火、疏水和抗真菌硼-硅烷协同涂层"},{"t":"Humidity-resistant catalytic ozone decomposition through water transport control in dual-confined nanospaces","j":"Nature Communications","d":"2026-11-03","n":0,"oa":true,"u":"https://doi.org/10.1038/s41467-026-79279-x","doi":"https://doi.org/10.1038/s41467-026-79279-x","source":"OpenAlex","blk":"1.4","g":"主动净化","score":82.61226635127315,"impact":"重点期刊（名单）","sum":"研究内容：设计了一种双重限域纳米空间的催化臭氧分解材料，采用水传输限制和电负性调节的方法提高材料的湿度抗性\n研究成果：结果表明，所设计的催化材料在70%相对湿度下实现了稳定的臭氧分解，且在-5°C和高空间速度下保持高活性，具有良好的抗尘和抗污能力","zh":"通过控制水传输在双重限域纳米空间中实现湿度抗性催化臭氧分解"},{"t":"Performance and Reaction Mechanisms of an Indoor Air Decontamination System Combining Non-thermal Plasma and Photocatalyst for VOC Removal","j":"Plasma Chemistry and Plasma Processing","d":"2026-08-04","n":0,"oa":true,"u":"https://doi.org/10.1007/s11090-026-10703-2","doi":"https://doi.org/10.1007/s11090-026-10703-2","source":"OpenAlex","blk":"1.4","g":"主动净化","score":75.02893301793982,"impact":"重点期刊（名单）","sum":"研究内容：研究了一种室内空气净化系统，采用非热等离子体和光催化剂结合的方法来去除挥发性有机物，评估了每个组件的贡献和协同效应\n研究成果：结果表明，非热等离子体和UV-C灯具之间存在强烈的协同效应，特别是在甲醛去除方面，且光催化剂显著提高了甲醇的去除效率，系统的去除效率在单次通过中可达50%","zh":"室内空气净化系统中非热等离子体和光催化剂结合的性能和反应机制研究"},{"t":"Iron tailing-derived catalyst featuring abundant Lewis acid–base sites for efficient ozone decomposition","j":"Separation and Purification Technology","d":"2026-09-19","n":0,"oa":false,"u":"https://doi.org/10.1016/j.seppur.2026.140231","doi":"https://doi.org/10.1016/j.seppur.2026.140231","source":"OpenAlex","blk":"1.4","g":"主动净化","score":68.86226635127315,"impact":"重点期刊（名单）","sum":"研究内容：仅取得论文标题，未核实研究方法。\n研究成果：未取得摘要，请查看原文。","zh":"铁尾矿衍生催化剂具有丰富的路易斯酸-碱位点，用于高效臭氧分解"},{"t":"Investigation of AC–DC coupled diffuse discharge based on stacked mesh electrodes","j":"Journal of Physics D Applied Physics","d":"2026-09-29","n":0,"oa":true,"u":"https://doi.org/10.1088/1361-6463/aea7ac","doi":"https://doi.org/10.1088/1361-6463/aea7ac","source":"OpenAlex","blk":"1.4","g":"主动净化","score":59.69559968460648,"impact":"","sum":"研究内容：采用叠加网状电极和交流-直流耦合激发方式，研究了扩散放电的特性，发现这种结构可以在较低的电压下生成空间扩散等离子体\n研究成果：实验结果表明，负直流电压对线电极有利于生成空间等离子体，且具有良好的扩散性，能够提高空气净化效率","zh":"基于叠加网状电极的交流-直流耦合扩散放电研究"},{"t":"Evaluating air cleaner effectiveness in schools: a comprehensive review and protocol of a cluster-randomized controlled trial of physicochemical and microbial markers","j":"Frontiers in Public Health","d":"2026-08-25","n":0,"oa":true,"u":"https://doi.org/10.3389/fpubh.2026.1892902","doi":"https://doi.org/10.3389/fpubh.2026.1892902","source":"OpenAlex","blk":"1.4","g":"主动净化","score":56.77893301793981,"impact":"","sum":"研究内容：研究空气净化器在学校中的应用，采用集群随机对照试验的方式，评估了HEPA滤网空气净化器和离子/等离子空气净化器的有效性\n研究成果：未取得明确的结果，研究仅描述了试验设计和方法","zh":"评估空气净化器在学校中的有效性：一项关于物理化学和微生物标志物的综合回顾和集群随机对照试验方案"},{"t":"Research Progress on Manganese Oxide-Based Materials for Ozone Removal","j":"Highlights in Science Engineering and Technology","d":"2026-08-21","n":0,"oa":true,"u":"https://doi.org/10.54097/d10pby07","doi":"https://doi.org/10.54097/d10pby07","source":"OpenAlex","blk":"1.4","g":"主动净化","score":56.44559968460648,"impact":"","sum":"研究内容：研究了基于锰氧化物的材料在臭氧去除中的应用，包括支撑催化剂、不同晶型和合成方法\n研究成果：结果表明，锰氧化物催化剂具有良好的化学稳定性、热稳定性和成本效益，成为臭氧催化分解研究中的重点","zh":"基于锰氧化物的材料在臭氧去除中的研究进展"},{"t":"Benzotriazole‐Functionalized g‐C 3 N 4 /NH 2 ‐UiO‐66 Heterojunctions Enable Photothermal Self‐Healing and Durable Polyurea Protective Coatings","j":"Advanced Functional Materials","d":"2026-11-10","n":0,"oa":false,"u":"https://doi.org/10.1002/adfm.79582","doi":"https://doi.org/10.1002/adfm.79582","source":"OpenAlex","blk":"2.1","g":"高分子耐久与可靠性","score":83.19559737847223,"impact":"重点期刊（名单）","sum":"研究内容：研究人员通过将苯三唑修饰的g-C3N4/NH2-UiO-66杂接触嵌入到含硫化物的聚尿网络中，制备出了一种新型的保护涂层\n研究成果：这种涂层表现出快速的近红外光诱导的划痕自愈和显著增强的腐蚀屏障保持能力，同时保持了良好的耐磨性、紫外老化抵抗性和抗霉性","zh":"苯三唑功能化的g-C3N4/NH2-UiO-66杂接触使得光热自愈合和耐久性聚尿保护涂层成为可能"},{"t":"Wear‐Resistant Fabrics With Tailored Surface Wettability Prepared by One‐Step Crosslinking Polymerization","j":"Polymer Engineering and Science","d":"2026-11-30","n":0,"oa":true,"u":"https://doi.org/10.1002/pen.71030","doi":"https://doi.org/10.1002/pen.71030","source":"OpenAlex","blk":"2.1","g":"高分子耐久与可靠性","score":64.86226404513889,"impact":"","sum":"研究内容：研究人员通过一步浸涂策略，将柔性聚氨酯（PU）系统与聚硅氧烷（PDMS）系统集成，制备出了一种耐磨的超疏水织物\n研究成果：这种织物表现出优异的机械和环境稳定性，在经过广泛的非线性磨损、胶带剥离、水射流冲击、紫外线辐射、热循环和酸性环境暴露后，仍能保持其抗水性能","zh":"通过一步交联聚合制备具有可调节表面亲水性的耐磨织物"},{"t":"Effects of natural weathering on the flexural, water absorption and thermal stability of recycled polypropylene/oil palm empty fruit bunch laminated composite","j":"Materialwissenschaft und Werkstofftechnik","d":"2026-11-23","n":0,"oa":true,"u":"https://doi.org/10.1002/mawe.70198","doi":"https://doi.org/10.1002/mawe.70198","source":"OpenAlex","blk":"2.1","g":"高分子耐久与可靠性","score":64.27893071180556,"impact":"","sum":"研究内容：研究人员探讨了自然老化对再生聚丙烯/油棕空果皮层压复合材料的耐久性和降解行为的影响\n研究成果：结果表明，复合材料的弯曲强度在自然老化3个月、6个月和9个月后分别降低了67%、82%和83%，但添加了20%的氨基磷酸盐和6%的乙烯乙酸乙烯酯的复合材料保持了更好的弯曲强度","zh":"自然老化对再生聚丙烯/油棕空果皮层压复合材料的弯曲、水吸收和热稳定性的影响"},{"t":"Design, Preparation, and Properties of Toughened, Flame Retardant, and Weather Resistant Polylactic Acid/ PBAT Composites Based on Bio‐Derived Functional Auxiliaries","j":"Polymer Engineering and Science","d":"2026-11-22","n":0,"oa":true,"u":"https://doi.org/10.1002/pen.71045","doi":"https://doi.org/10.1002/pen.71045","source":"OpenAlex","blk":"2.1","g":"高分子耐久与可靠性","score":64.19559737847223,"impact":"","sum":"研究内容：研究人员通过反应挤出法，混合聚乳酸（PLA）和聚丁二酸丁二酯-对苯二甲酸酯（PBAT），并添加生物来源的丙基胆酸（PG）和肌酸（CR）作为反应兼容剂，制备出了一种增韧、阻燃和耐候的PLA复合材料\n研究成果：结果表明，PG和CR诱导了链延长/交联，提高了复合材料的分子量和机械性能，同时也提高了其阻燃性和耐候性","zh":"基于生物来源功能辅助剂的增韧、阻燃和耐候聚乳酸/PBAT复合材料的设计、制备和性能"},{"t":"Antifreeze‐Protein‐Inspired Transparent Hydrogel Coating with Anti‐/De‐Icing Performance and Robust Self‐Healing Capability","j":"Small","d":"2026-11-20","n":0,"oa":true,"u":"https://doi.org/10.1002/smll.76805","doi":"https://doi.org/10.1002/smll.76805","source":"OpenAlex","blk":"2.1","g":"高分子耐久与可靠性","score":64.02893071180556,"impact":"","sum":"研究内容：研究人员开发了一种抗冻蛋白启发的透明水凝胶涂层，该涂层具有透明、低冰粘附、耐磨性、湿度触发的自愈和水合响应的电热除冰性能\n研究成果：该涂层在-20°C下表现出3.59 kPa的冰粘附强度，并在1000次磨损循环和100次冰/解冰循环后保持低冰粘附，表面划痕在12小时内在>80%的相对湿度下自愈","zh":"抗冻蛋白启发的透明水凝胶涂层具有防/除冰性能和强大的自愈能力"},{"t":"Recent Advancement in Natural Fibers and Their Polymer Composites 2021–2026: A Comprehensive Review","j":"Polymer Composites","d":"2026-10-23","n":1,"oa":true,"u":"https://doi.org/10.1002/pc.71736","doi":"https://doi.org/10.1002/pc.71736","source":"OpenAlex","blk":"2.1","g":"高分子耐久与可靠性","score":63.94904135938885,"impact":"","sum":"研究内容：研究人员对近年来天然纤维及其聚合物复合材料的研究进展进行了综述，涵盖了天然纤维的分类和提取、复合材料的制备和性能表征\n研究成果：尽管天然纤维复合材料在各个领域表现出良好的应用前景，但其大规模应用仍受到界面剥离、热稳定性有限、纤维批次变异性和长期耐久性等挑战的制约","zh":"近年来天然纤维及其聚合物复合材料的研究进展（2021-2026）"},{"t":"All‐In‐One Integration of Inherently Flame‐Retardant, UV‐Resistant, and Antibacterial Polymer by a Biguanide Unit","j":"Advanced Materials","d":"2026-10-14","n":0,"oa":true,"u":"https://doi.org/10.1002/adma.75371","doi":"https://doi.org/10.1002/adma.75371","source":"OpenAlex","blk":"2.2","g":"高分子改性与加工","score":80.94559534529321,"impact":"重点期刊（名单）","sum":"研究内容：研究人员提出了一种通过大胍单位实现内在耐火、耐紫外线和抗菌聚合物的一体化集成策略，大胍单位可以提供高温炭化形成、n→π*转移吸收和破坏细菌表面的三重保护机制\n研究成果：大胍含聚合物材料表现出最佳的UL-94 V-0耐火等级、≥99.3%的超高紫外线屏蔽率和≥99.0%的显著抗菌率，并且大胍单位与聚合物主链化学键合，避免了添加剂迁移带来的健康风险和性能降低","zh":"通过大胍单位实现内在耐火、耐紫外线和抗菌聚合物的一体化集成"},{"t":"Bio-based intumescent flame-retardants for polypropylene composites reinforced with long natural fibres","j":"Polymer Degradation and Stability","d":"2026-07-27","n":2,"oa":true,"u":"https://doi.org/10.1016/j.polymdegradstab.2026.112352","doi":"https://doi.org/10.1016/j.polymdegradstab.2026.112352","source":"OpenAlex","blk":"2.2","g":"高分子改性与加工","score":75.90337892609426,"impact":"重点期刊（名单）","sum":"研究内容：研究人员开发了一种用于长天然纤维增强聚丙烯复合材料的生物基膨胀型耐火剂系统，采用双相策略结合基质中的生物基添加剂和化学处理的织物\n研究成果：磷酸化炭化纤维素和植物酸-哌嗪盐等生物基耐火剂表现出良好的火灾性能，尤其是植物酸-哌嗪盐与戊四醇和美拉明组合的系统，其峰值热释放率达到∼230 kW·m⁻²，尽管磷含量较低","zh":"用于长天然纤维增强聚丙烯复合材料的生物基膨胀型耐火剂"},{"t":"2D bio-inspired reinforcement mesh for toughening composite bonded joints: Effect of orientation and adhesion patterning","j":"Composites Part B Engineering","d":"2026-08-08","n":0,"oa":true,"u":"https://doi.org/10.1016/j.compositesb.2026.114057","doi":"https://doi.org/10.1016/j.compositesb.2026.114057","source":"OpenAlex","blk":"2.2","g":"高分子改性与加工","score":75.36226201195987,"impact":"重点期刊（名单）","sum":"研究内容：研究采用 3D 打印技术制备的 2D 重叠卷曲网格，并将其集成到粘合剂层中作为强化结构，研究其在不同方向和粘合图案下的性能\n研究成果：结果表明，2D 网格可以有效激活广泛的丝状桥接，从而提高明显的能量释放率（ERR）增强达 47%，且网格方向影响裂纹前沿的演变和桥接的激活","zh":"2D 生物启发强化网格用于增强复合材料键合接头的韧性：方向和粘合图案的影响"},{"t":"Interlaminar toughening of flax/Elium® composites using asphaltene-derived carbon fibre interleaves","j":"Composites Part B Engineering","d":"2026-08-06","n":0,"oa":true,"u":"https://doi.org/10.1016/j.compositesb.2026.114066","doi":"https://doi.org/10.1016/j.compositesb.2026.114066","source":"OpenAlex","blk":"2.2","g":"高分子改性与加工","score":75.19559534529321,"impact":"重点期刊（名单）","sum":"研究内容：研究采用沥青烯衍生碳纤维隔层来增强亚麻/Elium 复合材料的层间韧性，通过湿铺工艺制备隔层，并将其嵌入到层压板的中间面\n研究成果：结果表明，沥青烯衍生碳纤维隔层可以提高模式 II 层间韧性达 40%，且商业碳纤维隔层可以提高达 86%，扫描电子显微镜确认了裂纹的偏转和传播路径的扭曲","zh":"使用沥青烯衍生碳纤维隔层增强亚麻/Elium 复合材料的层间韧性"},{"t":"Fully Sustainable, Smart, and Flame-Retardant composite laminates based on epoxidized resveratrol reinforced with basalt and recycled carbon fibers","j":"Composites Part A Applied Science and Manufacturing","d":"2026-07-10","n":1,"oa":true,"u":"https://doi.org/10.1016/j.compositesa.2026.110093","doi":"https://doi.org/10.1016/j.compositesa.2026.110093","source":"OpenAlex","blk":"2.2","g":"高分子改性与加工","score":73.69944953952353,"impact":"重点期刊（名单）","sum":"研究内容：研究探讨使用生物基树脂表面氧化树脂酚（RESEP）强化连续玄武岩纤维（BF）作为可持续复合材料，并添加火焰抑制剂和机械再生碳纤维（rCF）\n研究成果：结果表明，复合材料表现出显著的电导性，最高达 1.42 × 10^2 S/m，并展示了有效的焦耳效应加热和结构健康监测（SHM）传感器性能，且具有优异的耐火性和自熄灭性","zh":"完全可持续、智能、耐火复合层压板基于表面氧化树脂酚强化玄武岩纤维和再生碳纤维"},{"t":"Interfacial engineering of polyamide 1012 composites with balanced toughness and strength using ethylene-propylene-diene monomer ionomer","j":"Materials & Design","d":"2026-06-23","n":0,"oa":true,"u":"https://doi.org/10.1016/j.matdes.2026.116467","doi":"https://doi.org/10.1016/j.matdes.2026.116467","source":"OpenAlex","blk":"2.2","g":"高分子改性与加工","score":71.52892867862654,"impact":"重点期刊（名单）","sum":"研究内容：研究提出了一种多桥协调策略，通过使用镧离子（La^3+）构建层状牺牲键，以平衡聚酰胺/弹性体混合物的韧性和强度\n研究成果：结果表明，La^3+ 离子体可以形成更多的配位键，促进弹性体和聚酰胺基体之间的界面相互作用，从而提高复合材料的冲击强度和拉伸强度，且保持熔体加工性","zh":"使用乙烯-丙烯-二烯单体离子体进行聚酰胺 1012 复合材料的界面工程，以平衡韧性和强度"},{"t":"Energy‐Autonomous Janus Nanofibrous Textile for Sustainable Bi‐Directional Thermal Management and Self‐Powered Wearable Electronics","j":"Advanced Functional Materials","d":"2026-10-22","n":0,"oa":true,"u":"https://doi.org/10.1002/adfm.79183","doi":"https://doi.org/10.1002/adfm.79183","source":"OpenAlex","blk":"3.2","g":"功能材料与技术","score":81.61226053722994,"impact":"重点期刊（名单）","sum":"研究内容：研究了通过多功能协同填料策略制备的能量自主的雅努斯PS@PT织物，利用烷基链修饰的硅酸盐和光热纳米颗粒改性聚（乙烯吡咯烷-合-六氟丙烯）\n研究成果：结果表明，PS层在1000 W/m²的辐照下实现了约2.7°C的辐射冷却，净冷却功率为97.1 W/m²，PT层实现了约12.9°C的太阳加热，净加热功率为260.43 W/m²","zh":"能量自主的雅努斯纳米纤维织物用于可持续的双向热管理和自给自足的可穿戴电子产品"},{"t":"Multidisciplinary investigation of the stability and functional performance of sustainable advanced coating","j":"Composites Part B Engineering","d":"2026-10-02","n":0,"oa":true,"u":"https://doi.org/10.1016/j.compositesb.2026.114253","doi":"https://doi.org/10.1016/j.compositesb.2026.114253","source":"OpenAlex","blk":"3.2","g":"功能材料与技术","score":79.94559387056327,"impact":"重点期刊（名单）","sum":"研究内容：通过机械回收从碳基复合材料废料中回收短的回收碳纤维，用于制造智能涂层，并评估了其水热稳定性\n研究成果：结果表明，涂层在50°C水中浸泡4周后，水吸收率低（最高1%），保留了多功能性，如80%的自愈效率和高电导率（最高6 S/m）","zh":"对可持续先进涂层的稳定性和功能性能的多学科调查"},{"t":"Mechanism-driven design of bio-inspired edible coatings exhibiting self-healing functionality","j":"Frontiers in Food Science and Technology","d":"2026-11-27","n":0,"oa":true,"u":"https://doi.org/10.3389/frfst.2026.1959577","doi":"https://doi.org/10.3389/frfst.2026.1959577","source":"OpenAlex","blk":"3.2","g":"功能材料与技术","score":64.61226053722993,"impact":"","sum":"研究内容：研究了生物启发式的自愈可食用涂层，模仿自然系统中的修复机制，如植物切口，水凝胶，黏液层和生物组织\n研究成果：结果未取得摘要或结果未核实","zh":"机制驱动的生物启发式可食用涂层的设计，展现自愈功能"},{"t":"Smart materials for decentralized analytical monitoring in agri-food systems","j":"TrAC Trends in Analytical Chemistry","d":"2026-11-19","n":0,"oa":true,"u":"https://doi.org/10.1016/j.trac.2026.119280","doi":"https://doi.org/10.1016/j.trac.2026.119280","source":"OpenAlex","blk":"3.3","g":"健康与绿色材料","score":63.945592948495374,"impact":"","sum":"研究内容：研究了智能材料在农业食品系统中分散分析监测中的应用，用于环境和食品系统的实时决策\n研究成果：结果未取得摘要或结果未核实","zh":"用于农业食品系统中分散分析监测的智能材料"},{"t":"Long‐term VOC and siloxane removal in an anoxic biotrickling filter inoculated with Methylibium sp.","j":"Journal of Chemical Technology & Biotechnology","d":"2026-11-09","n":0,"oa":true,"u":"https://doi.org/10.1002/jctb.70301","doi":"https://doi.org/10.1002/jctb.70301","source":"OpenAlex","blk":"3.3","g":"健康与绿色材料","score":63.11225961516204,"impact":"","sum":"研究内容：厌氧生物滴滤器中注入甲基立芽孢杆菌，研究了D4、D5、己烷、甲苯和柠檬醛在厌氧和微需氧条件下的去除，实验持续265天，考察了电子受体供应对去除率的影响\n研究成果：结果表明，甲苯和柠檬醛去除率分别高于97%和86%~98%，己烷去除率受电子受体供应影响较大，而D4和D5的去除率相对稳定，约为13.1%和27.6%，受气液 масс转移限制","zh":"长期VOC和硅氧烷去除在注入甲基立芽孢杆菌的厌氧生物滴滤器中"},{"t":"Safer sustainable nail polish removers using mechanisms toxicity analysis green solvents and a quantitative sustainability health efficacy framework","j":"Discover Chemistry.","d":"2026-11-05","n":0,"oa":true,"u":"https://doi.org/10.1007/s44371-026-01079-5","doi":"https://doi.org/10.1007/s44371-026-01079-5","source":"OpenAlex","blk":"3.3","g":"健康与绿色材料","score":62.7789262818287,"impact":"","sum":"研究内容：传统指甲油去除剂中，丙酮因其快速和有效的去除作用而被广泛使用，但其高挥发性和对人体健康的影响促使人们寻找替代溶剂，如乙酸乙酯和异丙醇，以及新兴的生物基溶剂\n研究成果：研究提出了一种可持续性-健康-效能（SHE）指数框架，用于评估指甲油去除剂溶剂的性能、毒性风险和环境影响，虽然该框架仍需实验验证，但它为开发更平衡的去除剂公式提供了一个基础","zh":"使用机制毒性分析、绿色溶剂和定量可持续性健康效能框架的更安全、更可持续的指甲油去除剂"}],"news":[{"t":"This remarkable new material could solve a major carbon capture problem","u":"https://www.sciencedaily.com/releases/2026/11/261116023405.htm","d":"2026-11-17","src":"ScienceDaily 材料","group":"intl"},{"t":"A material just one atom thick reveals a strange quantum secret","u":"https://www.sciencedaily.com/releases/2026/11/261115085554.htm","d":"2026-11-17","src":"ScienceDaily 材料","group":"intl"},{"t":"A tiny squeeze dramatically changes the magnetism of exotic materials","u":"https://www.sciencedaily.com/releases/2026/11/261101010541.htm","d":"2026-11-04","src":"ScienceDaily 材料","group":"intl"},{"t":"New 3D thermal invisibility cloak makes objects disappear from infrared cameras","u":"https://www.sciencedaily.com/releases/2026/10/261025073051.htm","d":"2026-10-26","src":"ScienceDaily 材料","group":"intl"}],"src":{"openalex":true,"usedCrossref":false,"newsTotal":4,"news":1},"history":[]};</script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const SRC={};
+</script>
+<script>
+let ALL=[],NEWS_ITEMS=[],WEEK_META=null,PLAN=[],READY=false,MODE="live";
+const FT={q:"",j:"",yf:"",yt:"",b:"",s:"score",page:1,per:10};
+let LAST_PICK=null;
+
+function renderAll(){
+  renderTree();renderBlocks();renderFrontier();renderSrc();renderHistory();renderNews();
+  document.getElementById("topstats").textContent=
+    `${WEEK_META.week} 期 · 收录 ${ALL.length} 篇 · ${MODE==="snapshot"?"发布于 "+WEEK_META.date:"更新于 "+WEEK_META.date}`;
+}
+function cardHTML(x){
+  const lbl=x.label?`<span class="tag lbl">${esc(x.label)}</span>`:"";
+  return `<div class="card">
+    <div class="cm">
+      <span class="tag src">RESEARCH ARTICLE</span><span class="tag">${esc(x.blk)} ${esc(x.g)}</span>${lbl}
+      <span class="tag">${esc(x.j)}</span><span>${esc(x.d)}</span>
+      <span>被引 ${esc(x.n)}</span>${x.impact?`<span class="tag">${esc(x.impact)}</span>`:""}${x.oa?'<span class="tag oa">OA</span>':""}
+    </div>
+    <div class="ct"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.zh||x.t)}</a></div>${x.zh?`<div class="sum">${esc(x.t)}</div>`:""}
+    ${x.sum?`<div class="sum">${esc(x.sum).replace(/\n/g,"<br>")}</div>`:""}
+    <div style="margin-top:4px"><a class="more-link" href="${esc(x.u)}" target="_blank" rel="noopener">原文链接 ›</a></div>
+  </div>`;
+}
+function renderTree(){
+  const el=document.getElementById("tree");
+  let h=`<a class="leaf on" data-b="" onclick="filterHome('')">全部板块（${ALL.length}）</a>`;
+  h+=`<details open><summary>净化材料与技术</summary>`;
+  PLAN.filter(p=>p.blk.startsWith("1.")).forEach(p=>{
+    h+=`<a class="leaf" data-b="${p.blk}" onclick="filterHome('${p.blk}')">${p.blk} ${esc(p.g)}</a>`;});
+  h+=`</details>`;
+  PLAN.filter(p=>!p.blk.startsWith("1.")&&p.core).forEach(p=>{
+    h+=`<details open><summary>${esc(p.g)}</summary><a class="leaf" data-b="${p.blk}" onclick="filterHome('${p.blk}')">${p.blk} ${esc(p.g)}</a></details>`;});
+  const ext=PLAN.filter(p=>!p.core);
+  if(ext.length){h+=`<details open><summary>拓展板块</summary>`;
+    ext.forEach(p=>{h+=`<a class="leaf" data-b="${p.blk}" onclick="filterHome('${p.blk}')">${esc(p.g)}</a>`;});h+=`</details>`;}
+  el.innerHTML=h;
+  const sel=document.getElementById("fb");sel.innerHTML='<option value="">全部板块</option>';
+  PLAN.forEach(p=>{const o=document.createElement("option");o.value=p.blk;o.textContent=p.blk+" "+p.g;sel.appendChild(o);});
+}
+let HOME_FILTER="";
+function filterHome(b){HOME_FILTER=b||"";
+  document.querySelectorAll("#tree .leaf").forEach(x=>x.classList.toggle("on",(x.dataset.b||"")===(b||"")));
+  renderBlocks();}
+function renderBlocks(){
+  const by={};ALL.forEach(x=>{(by[x.blk]=by[x.blk]||[]).push(x);});
+  let html="";
+  PLAN.forEach(p=>{
+    const lst=by[p.blk];if(!lst||!lst.length){if(!HOME_FILTER||HOME_FILTER===p.blk)html+=`<div class="block"><div class="bh"><span class="t">${esc(p.g)}</span></div><div class="empty">本期暂无符合筛选标准的论文</div></div>`;return;}
+    if(HOME_FILTER&&p.blk!==HOME_FILTER)return;
+    const tp=p.topic?`<span class="tp">本期主题：${esc(p.topic)}</span>`:"";
+    html+=`<div class="block" id="b-${p.blk}"><div class="bh"><span class="t">${p.blk} ${esc(p.g)}</span>${tp}</div>${lst.map(cardHTML).join("")}</div>`;
+  });
+  document.getElementById("blocks").innerHTML=html||'<div class="empty">本期暂无数据</div>';
+}
+function renderSrc(){
+  const ok=v=>v===true?'<span class="ok">✓</span>':v===false?'<span class="wr">✗</span>':'…';
+  const modeTxt=MODE==="snapshot"?"已载入本期数据":"实时模式（本机直接抓取）";
+  document.getElementById("srcstat").innerHTML=
+    `${esc(WEEK_META.week)} 期 · ${modeTxt}<br>论文库 ${ok(SRC.openalex)}（${SRC.usedCrossref?"OpenAlex + Crossref 备用":"OpenAlex"}）　通稿资讯 ${SRC.newsTotal||0} 条（源 ${SRC.news??"—"}）`;
+}
+let NF="all";
+function setNF(g){NF=g;renderNews();}
+function newsCard(x){
+  return `<div class="card"><div class="cm"><span class="tag src">${esc(x.src||"资讯")}</span><span>${esc(x.d||"")}</span>${x.badge?'<span class="tag lbl">'+esc(x.badge)+"</span>":""}</div>
+    <div class="ct"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></div></div>`;
+}
+function renderNews(){
+  const st=document.getElementById("xstatus"),list=document.getElementById("xlist");
+  const news=(NEWS_ITEMS||[]).filter(x=>NF==="all"||(x.group||"")===NF);
+  const top=[...ALL].sort((a,b)=>b.n-a.n).slice(0,10);
+  const chips=`<div style="padding:10px 16px 0;display:flex;gap:8px;flex-wrap:wrap">${
+    [["all","全部"],["xmol","X-MOL"],["intl","国际高校"],["cn","国内科研资讯"]].map(([k,n])=>
+    `<span class="tag ${NF===k?"src":""}" style="cursor:pointer;padding:4px 14px;font-size:12px" onclick="setNF('${k}')">${n}</span>`).join("")}</div>`;
+  let html=`<div class="block"><div class="bh"><span class="t">🔥 本期论文被引 TOP 10</span></div>${top.map(cardHTML).join("")||'<div class="empty">暂无数据</div>'}</div>`;
+  html+=`<div class="block"><div class="bh"><span class="t">📰 科研通稿与资讯（${news.length} 条）</span></div>${chips}${
+    news.map(newsCard).join("")||'<div class="empty">本期暂无符合日期及来源要求的资讯</div>'}</div>`;
+  list.innerHTML=html;
+  st.innerHTML=MODE==="snapshot"
+    ?`本期资讯 · ${esc((SNAPSHOT.status||[]).join("；"))}`
+    :"云端采集";
+}
+/* ---------- 学术前沿 ---------- */
+function frontierFiltered(){
+  let xs=[...ALL];
+  if(FT.b)xs=xs.filter(x=>x.blk===FT.b);
+  if(FT.q)xs=xs.filter(x=>(x.t+" "+(x.zh||"")+" "+(x.sum||"")+" "+x.j).toLowerCase().includes(FT.q));
+  if(FT.j)xs=xs.filter(x=>norm(x.j).includes(norm(FT.j)));
+  if(FT.yf)xs=xs.filter(x=>parseInt((x.d||"0").slice(0,4))>=+FT.yf);
+  if(FT.yt)xs=xs.filter(x=>parseInt((x.d||"9999").slice(0,4))<=+FT.yt);
+  xs.sort(FT.s==="cites"?(a,b)=>b.n-a.n:FT.s==="date"?(a,b)=>(b.d||"").localeCompare(a.d||""):(a,b)=>b.score-a.score);
+  return xs;
+}
+function renderFrontier(){
+  if(!READY)return;
+  FT.q=document.getElementById("fq").value.trim().toLowerCase();
+  FT.j=document.getElementById("fj").value;FT.yf=document.getElementById("yf").value;
+  FT.yt=document.getElementById("yt").value;FT.b=document.getElementById("fb").value;
+  FT.s=document.getElementById("fs").value;
+  const xs=frontierFiltered(),pages=Math.max(1,Math.ceil(xs.length/FT.per));
+  if(FT.page>pages)FT.page=pages;
+  const rows=xs.slice((FT.page-1)*FT.per,FT.page*FT.per);
+  document.getElementById("flist").innerHTML=rows.length?rows.map(cardHTML).join("")
+    :`<div class="empty">共 ${xs.length} 条结果</div>`;
+  let pg=`<span onclick="FT.page=1;renderFrontier()">‹</span>`;
+  for(let i=1;i<=pages;i++)pg+=i===FT.page?`<span class="on">${i}</span>`:`<span onclick="FT.page=${i};renderFrontier()">${i}</span>`;
+  pg+=`<span onclick="FT.page=${pages};renderFrontier()">›</span>`;
+  document.getElementById("fpg").innerHTML=xs.length>FT.per?pg:"";
+}
+function exportCSV(){
+  const xs=frontierFiltered();
+  const head=["板块","小标签","英文题名","中文题名","期刊","日期","被引","OA","链接","摘要"];
+  const rows=xs.map(x=>[x.blk,x.label||"",x.t,x.zh||"",x.j,x.d,x.n,x.oa?"是":"",x.u,(x.sum||"").replace(/[\r\n]+/g," ")]);
+  const csv="\ufeff"+[head,...rows].map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="材料情报论文_"+WEEK_META.week+".csv";a.click();
+}
+/* ---------- 历史情报 ---------- */
+function saveHistory(){
+  let h=[];try{h=(window.SNAPSHOT?.history||[]);}catch(e){}
+  h=h.filter(x=>x.week!==WEEK_META.week);
+  h.push({week:WEEK_META.week,date:WEEK_META.date,count:ALL.length,items:ALL,meta:WEEK_META});
+  h=h.slice(-26);
+  try{localStorage.setItem("sa_history",JSON.stringify(h));}catch(e){}
+  renderHistory();
+}
+function renderHistory(){
+  let h=[];try{h=(window.SNAPSHOT?.history||[]);}catch(e){}
+  document.getElementById("hlist").innerHTML=h.length?h.slice().reverse().map((x,i)=>`
+    <div class="card" style="border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer" onclick="viewHist(${h.length-1-i})">
+      <div class="cm"><span class="tag">${esc(x.week)}</span><span>${esc(x.date)}</span><span>${x.count} 篇</span></div>
+      <div class="ct">${esc(Object.values(x.meta.topics||{}).join("、"))}${x.meta.pool&&x.meta.pool.length?" ｜ 拓展："+esc(x.meta.pool.join("、")):""}</div>
+    </div>`).join(""):'<div class="empty">暂无历史记录</div>';
+}
+function viewHist(i){
+  let h=[];try{h=(window.SNAPSHOT?.history||[]);}catch(e){}
+  const x=h[i];if(!x)return;
+  const by={};x.items.forEach(it=>{(by[it.blk]=by[it.blk]||[]).push(it);});
+  let html=`<div class="pt">${esc(x.week)} 期 · ${esc(x.date)} · ${x.count} 篇</div>`;
+  Object.keys(by).forEach(b=>{
+    const g=x.items.find(it=>it.blk===b).g;
+    html+=`<div class="block"><div class="bh"><span class="t">${b} ${esc(g)}</span></div>${by[b].map(cardHTML).join("")}</div>`;
+  });
+  document.getElementById("modalbody").innerHTML=html;
+  document.getElementById("modal").style.display="block";
+}
+/* ---------- 视图切换 ---------- */
+document.querySelectorAll(".nav a").forEach(a=>a.onclick=()=>{
+  document.querySelectorAll(".nav a").forEach(x=>x.classList.toggle("on",x===a));
+  ["home","frontier","news","history"].forEach(v=>document.getElementById("view-"+v).style.display=(v===a.dataset.v?"block":"none"));
+  if(a.dataset.v==="history")renderHistory();
+});
+(function init(){
+if(window.SNAPSHOT){ALL=SNAPSHOT.items||[];NEWS_ITEMS=SNAPSHOT.news||[];WEEK_META=SNAPSHOT;PLAN=SNAPSHOT.plan||[];MODE='snapshot';READY=true;Object.assign(SRC,SNAPSHOT.src||{});renderAll();}
+else{document.getElementById('blocks').textContent='尚未发布数据，请管理员登录后启动首次更新。';}
+})();
+</script></body></html>
